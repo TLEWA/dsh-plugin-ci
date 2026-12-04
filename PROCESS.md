@@ -6,7 +6,7 @@
 
 ## 角色
 
-- 人：决定做什么、审阅并批准 PR、添加 `human-approved` 与 `ci-change` 标签、决定版本号、打 tag。
+- 人：决定做什么、审阅并批准 PR、添加 `human-approved` 与 `ci-change` 标签、决定版本号，并默认亲自打 tag；只有下文的逐次发布授权可以委托打 tag。
 - 模型：读文档、开分支、写实现与测试、跑 gate、开 PR、修红项、维护双语文档与 CHANGELOG。
 
 ## 一次改动的完整流程
@@ -42,7 +42,7 @@ git switch -c feat/my-change
 ## 版本与发布
 
 1. 在 `release/x.y.z` 分支上改版本号，同时在两份 CHANGELOG 写同一个版本小节。
-2. 合并进 main 后由人打 tag，tag 必须等于版本号。
+2. 版本 PR 经原有 `ci / ci-ok`、`pr-guard / guard` 及人工批准、由人合并进 main 后，默认由维护者打 tag；tag 必须匹配版本号。只有满足下文全部条件时才可委托模型创建该 tag。
 3. caller 的 `release.yml` 调用中心仓 reusable release 工作流，完成 npm 发布、GitHub Release 与发布后核对。
 4. 如果 npm 版本已存在而 GitHub Release 缺失或资产不全，在 Actions 手动运行 `release.yml` 并输入 tag；恢复只重建 GitHub Release，不会再次 `npm publish`。
 
@@ -50,6 +50,15 @@ git switch -c feat/my-change
 git tag v1.0.0
 git push origin v1.0.0
 ```
+
+
+### 可选：单次发布 tag 授权
+
+本规则适用于接入中心流程的所有仓库，不自动启用，也不覆盖更严格的本仓规则。合并此文档不等于更新下游实际引用的中心版本；维护者须先通过正式流程发布这项中心规则。本仓仍要求维护者亲自打 tag 的，须先由维护者通过本仓的正常 PR 流程迁移该规则。在有效中心流程或本仓规则尚不允许时，仍由维护者亲自操作。
+
+- 版本 PR 经原有人工流程合并后，由可核验的仓库维护者明确授权一次，并保留可核验记录：仓库 `owner/repo`、精确版本与 tag、当前已合并的完整 main 提交 SHA，以及“允许代理创建一次”的指示。PR 审阅、`human-approved`、泛化许可或以往授权均不能代替本次授权。不得在审阅或无人值守任务中触发发布。
+- 创建前核对远端 main 当前 HEAD 仍是授权 SHA、该 SHA 的版本与授权匹配、原有人工批准和必需检查已完成，且远端同名 tag、同版本 npm 包及 GitHub Release 均不存在。信息不可核验、有变动或冲突时，停止并交还维护者。不得改绑、覆盖或删除 tag，不得绕过保护或提升权限。
+- 仅使用原有获准且能创建 tag 的身份和正式受保护入口，为该 SHA 创建一次指定 tag；无受支持入口则交还维护者。不得直接运行 `npm publish` 或用手工发布替代正式链路。核验远端 tag 指向、正式工作流及发布产物。失败或结果不明先核对远端，不盲目重试；成功创建即消耗授权，不可复用。
 
 ## 复用工作流如何生效
 

@@ -25,7 +25,7 @@ npm test
 
 ## 发布
 
-只由维护者打 tag 触发 `release.yml`。模型不得执行 `npm publish`、不得改版本号（除非在 `release/` 分支上且被明确要求）。
+默认由维护者打 tag 触发 `release.yml`。只有本仓已采用的 [中心流程](https://github.com/TLEWA/dsh-plugin-ci/blob/v1/PROCESS.md) 和本仓规则均允许，且维护者在合并后单次明确批准精确仓库、版本和完整 main SHA 时，才可委托代理创建该 tag。不代加人工标签、不代合并、不绕过发布检查。模型不得执行 `npm publish`、不得改版本号（除非在 `release/` 分支上且被明确要求）。
 
 <!-- dsh-review-policy:v1:start -->
 ## Code Review Rules
