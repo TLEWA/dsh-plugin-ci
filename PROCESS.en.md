@@ -6,7 +6,7 @@ This document defines the complete path from an idea to a release. Models must f
 
 ## Roles
 
-- Human: decides what to build, reviews and approves pull requests, adds the `human-approved` and `ci-change` labels, decides the version and creates tags.
+- Human: decides what to build, reviews and approves pull requests, adds the `human-approved` and `ci-change` labels, decides the version, and creates tags by default. Only the per-release authorization below can delegate tag creation.
 - Model: reads the docs, opens a branch, writes implementation and tests, runs the gate, opens the PR, fixes red lines, and maintains the bilingual docs and CHANGELOG.
 
 ## The full path of one change
@@ -42,7 +42,7 @@ git switch -c feat/my-change
 ## Version and release
 
 1. Bump the version on a `release/x.y.z` branch and add the same version section to both CHANGELOG files.
-2. After it lands on main, a human creates the tag; the tag must equal the version.
+2. Once a human merges the release PR into main after the existing `ci / ci-ok`, `pr-guard / guard`, and human approvals, the maintainer creates the tag by default. The tag must match the version. A model may create it only if every condition below is satisfied.
 3. The caller `release.yml` invokes the center reusable release workflow, which publishes to npm, creates the GitHub Release and verifies the result.
 4. If the npm version exists but the GitHub Release is missing or incomplete, run `release.yml` manually from Actions with the tag; recovery rebuilds only the GitHub Release and never runs `npm publish` again.
 
@@ -50,6 +50,15 @@ git switch -c feat/my-change
 git tag v1.0.0
 git push origin v1.0.0
 ```
+
+
+### Optional: one-time release tag authorization
+
+This rule applies to all repositories onboarded to the central process. It is not enabled automatically and does not override stricter repository rules. Merging this document does not update the central version pinned by callers; maintainers must first publish the revised policy through the official process. If a repository still requires a maintainer to create tags personally, the maintainer must first migrate that rule through the repository's normal PR process. The maintainer continues to act personally while either the effective central process or the repository rules do not permit delegation.
+
+- After the release PR is merged using the existing human process, the repository's verified maintainer must explicitly authorize one proxy creation and retain a verifiable record specifying `owner/repo`, the exact version and tag, and the full SHA of the current merged main commit. PR reviews, `human-approved`, broad permissions, and previous approvals do not authorize this release. Do not trigger a release from a review or unattended task.
+- Before creation, verify that the current remote main HEAD is still the approved SHA, the version at that SHA matches the authorization, the existing human approvals and required checks are complete, and the remote tag, npm version, and GitHub Release do not already exist. If evidence is unavailable, changes, or conflicts, stop and return to the maintainer. Do not retarget, overwrite, or delete tags, bypass protections, or escalate privileges.
+- Use only an already authorized, tag-capable identity and the official protected route to create the specified tag once for that SHA. If no supported route is available, return to the maintainer. Do not run `npm publish` directly or substitute a manual release path. Verify the remote tag target, official workflow outcome, and published artifacts. If creation fails or its outcome is unclear, check the remote state before any retry. Successful creation consumes the authorization; it cannot be reused.
 
 ## How reusable workflows take effect
 

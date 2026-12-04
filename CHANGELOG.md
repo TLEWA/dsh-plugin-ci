@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- 记录所有接入仓库可选的逐次发布 tag 授权：维护者仍是默认操作者；有效流程允许时，可在合并后明确授权代理为指定仓库、版本和完整 main SHA 创建一次 tag。不改人工批准、合并、CI 或 npm 发布门禁。
+
 - 插件索引新增 dsh-ps51-guard（通过 `ops_bash` 调用的 Windows PowerShell 5.1 护栏，脚手架阶段）：`docs/plugins.md` 与 `docs/plugins.en.md` 同步收录。
 
 ## [1.2.0] - 2026-11-11

@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- Document optional per-release tag delegation for all onboarded repositories. Maintainers remain the default; where effective policy allows it, a maintainer may explicitly authorize one proxy tag for an exact repository, version, and full main SHA after merge. Human approval, merge, CI, and npm publication controls are unchanged.
+
 - Added dsh-ps51-guard (a guard for Windows PowerShell 5.1 calls made through `ops_bash`, scaffolding stage) to the plugin index in both `docs/plugins.md` and `docs/plugins.en.md`.
 
 ## [1.2.0] - 2026-11-11
