@@ -2,7 +2,7 @@
 
 > Primary documentation language: Chinese · [中文](./CHANGELOG.md)
 
-## [Unreleased]
+## [1.2.1] - 2026-12-04
 
 - Clarify one-time maintainer delegation for PR labels, merge, and release triggering. Authorization is bound to the action and commit; human review, existing CI, and release protections stay in place. Align the manuals and initializer template without workflow changes.
 
