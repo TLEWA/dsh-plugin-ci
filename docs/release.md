@@ -2,7 +2,7 @@
 
 > 主文档语言：中文 · [English](./release.en.md)
 
-发布只由维护者打 tag 触发插件仓的 `release.yml`；它调用中心仓的 reusable release 工作流。模型与本机都不执行 `npm publish`。仓库的 `prepublishOnly` 会调用 `dsh-ci-gate --prepublish`，在本地直接拒绝；CI 里只有 `CI=true` 且 tag 等于版本号时才放行。
+发布由符合[中心流程](../PROCESS.md)的版本 tag 触发插件仓的 `release.yml`；它调用中心仓的 reusable release 工作流。模型与本机都不执行 `npm publish`。仓库的 `prepublishOnly` 会调用 `dsh-ci-gate --prepublish`，在本地直接拒绝；CI 里只有 `CI=true` 且 tag 等于版本号时才放行。
 
 ## 一次性准备
 
@@ -20,7 +20,7 @@
 
 1. 从 `main` 开 `release/<version>` 分支。
 2. 提升 `package.json` 的 `version`，在两个 CHANGELOG 里写同一版本小节。
-3. 开 PR，等 `ci / ci-ok` 与 `pr-guard / guard` 绿、维护者加 `human-approved`，合并回 `main`。
+3. 开 PR，等 `ci / ci-ok` 与 `pr-guard / guard` 绿、维护者批准同一 head 并有 `human-approved`，再按[授权流程](../PROCESS.md)合并回 `main`。
 4. 在 `main` 的最新提交上打 tag 并推送：
 
 ```bash

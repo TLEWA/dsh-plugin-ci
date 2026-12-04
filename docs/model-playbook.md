@@ -15,7 +15,7 @@
 模型不可以做：
 
 - 执行 `npm publish`，或在非 `release/` 分支修改版本号。
-- 自己加 `ci-change` / `human-approved` 标签。
+- 不经[流程](../PROCESS.md)规定的逐次维护者授权，就加 `ci-change` / `human-approved` 标签、合并或发版。
 - 用 `--skip=`、删检查、`.only`、`@ts-ignore`、`eslint-disable` 让红项变绿。
 - 把 `ci-gate.mjs` 复制进插件仓，或把 caller 的 `@v1` 改成 `@main`；`wiring.workflows` 会拦。
 - 直接改 `ci.config.json`、caller workflow、schema 或 ruleset 来放宽自己（这些属于敏感文件，PR 必须带 `ci-change` 标签，由维护者确认）。
@@ -35,7 +35,7 @@ npm test
 ```
 
 6. 开 PR，`guard` 的红项按 `fix:` 提示修，不要重试同一条违规。
-7. 维护者加 `human-approved` 后才合并；合并后由维护者打 tag 发布。
+7. 维护者明确批准同一 head 后才按[授权流程](../PROCESS.md)加标签及合并；合并后发版另取一次授权。
 8. 失败时读输出里的 `fix:` 行；看不懂再查 `docs/gates.md` 的动机表。
 
 ## 红项速查
@@ -62,10 +62,10 @@ npm test
 | `guard.g2` | 分支名不合规 | 重命名分支，不要改检查 |
 | `guard.g3` | 新增了 `.only` / `.skip` / `xit` | 删掉；CI 必须跑全部测试 |
 | `guard.g4` | 新增了类型/规范压制注释 | 修根因；确需压制在 PR 说明并等 `ci-change` |
-| `guard.g5` | 改了 CI 敏感文件但没有 `ci-change` 标签 | 请维护者 review 后加标签 |
+| `guard.g5` | 改了 CI 敏感文件但没有 `ci-change` 标签 | 请维护者审阅并明确放行，随后按[流程](../PROCESS.md)加标签 |
 | `guard.g6` | 新增了禁止入库的文件 | 删除并写进 `.gitignore` |
 | `guard.g7` | 在非 `release/` 分支改版本号，或没改 CHANGELOG | 把版本改动移到 `release/<version>` 分支 |
-| `guard.g9` | 缺少 `human-approved` 标签 | 等维护者放行；模型不得自己加 |
+| `guard.g9` | 缺少 `human-approved` 标签 | 等维护者放行；模型仅可经[流程](../PROCESS.md)代加 |
 
 ## 必须停下来问人的情况
 

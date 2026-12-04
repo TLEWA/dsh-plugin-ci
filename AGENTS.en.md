@@ -20,7 +20,7 @@ This file is the working policy for models and applies together with [PROCESS.en
 - Copying `ci-gate.mjs` or a reusable workflow into a plugin repository (the center is reused through `@v1`).
 - Changing a caller pin from `@v1` to `@main`, or deleting a caller workflow.
 - Adding `.only`, `.skip`, `@ts-ignore`, `eslint-disable` or similar skips or suppressions.
-- Adding `ci-change` or `human-approved` labels to a PR yourself.
+- Applying `ci-change` or `human-approved` without verified one-time maintainer approval for the same PR, head, and label under the [process](./PROCESS.en.md). A model never makes the human review or approval decision.
 - Running `npm publish` locally, or force-pushing main.
 - Deleting or rewriting required checklist items in the PR template.
 
