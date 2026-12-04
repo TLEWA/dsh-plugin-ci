@@ -2,7 +2,7 @@
 
 > Primary documentation language: Chinese · [中文](./release.md)
 
-A release happens only when a maintainer pushes a tag that triggers the plugin repository's `release.yml`; that caller invokes the center's reusable release workflow. Neither a model nor a local machine runs `npm publish`. The repository's `prepublishOnly` calls `dsh-ci-gate --prepublish`, which rejects a local publish; in CI it is allowed only when `CI=true` and the tag equals the version.
+A release happens only when a version tag authorized under the [central process](../PROCESS.en.md) triggers the plugin repository's `release.yml`; that caller invokes the center's reusable release workflow. Neither a model nor a local machine runs `npm publish`. The repository's `prepublishOnly` calls `dsh-ci-gate --prepublish`, which rejects a local publish; in CI it is allowed only when `CI=true` and the tag equals the version.
 
 ## One-time setup
 
@@ -20,7 +20,7 @@ A release happens only when a maintainer pushes a tag that triggers the plugin r
 
 1. Branch from `main` as `release/<version>`.
 2. Bump `package.json` `version`, and write the same version section in both CHANGELOGs.
-3. Open the PR, wait for `ci / ci-ok` and `pr-guard / guard` to be green and a maintainer to add `human-approved`, then merge back to `main`.
+3. Open the PR, wait for `ci / ci-ok` and `pr-guard / guard` to be green and for maintainer approval and `human-approved` on the same head, then merge back to `main` under the [authorization process](../PROCESS.en.md).
 4. Tag the latest commit on `main` and push it:
 
 ```bash

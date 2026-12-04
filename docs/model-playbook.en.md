@@ -15,7 +15,7 @@ A model may:
 A model must not:
 
 - Run `npm publish`, or change the version on a branch other than `release/`.
-- Add the `ci-change` / `human-approved` labels itself.
+- Apply `ci-change` / `human-approved`, merge, or release without the one-time maintainer authorization required by the [process](../PROCESS.en.md).
 - Use `--skip=`, delete a check, `.only`, `@ts-ignore` or `eslint-disable` to turn a red check green.
 - Copy `ci-gate.mjs` into a plugin repository, or change a caller's `@v1` to `@main`; `wiring.workflows` blocks both.
 - Change `ci.config.json`, a caller workflow, the schema or a ruleset to loosen the rules for itself (these are sensitive files; the PR needs the `ci-change` label and maintainer confirmation).
@@ -35,7 +35,7 @@ npm test
 ```
 
 6. Open the PR; fix `guard` failures using the `fix:` hint, and do not retry the same violation.
-7. Merge only after a maintainer adds `human-approved`; after merging, a maintainer creates the release tag.
+7. Apply labels and merge under the [authorization process](../PROCESS.en.md) only after a maintainer explicitly approves the same head. Get separate authorization for release after merging.
 8. On failure, read the `fix:` line in the output; if it is unclear, consult the rationale table in `docs/gates.en.md`.
 
 ## Red-check quick reference
@@ -62,10 +62,10 @@ npm test
 | `guard.g2` | The branch name is not compliant | Rename the branch; do not change the check |
 | `guard.g3` | `.only` / `.skip` / `xit` was added | Remove it; CI must run every test |
 | `guard.g4` | A type or lint suppression was added | Fix the root cause; if suppression is truly needed, explain it in the PR and wait for `ci-change` |
-| `guard.g5` | CI-sensitive files changed without the `ci-change` label | Ask the maintainer to review and add the label |
+| `guard.g5` | CI-sensitive files changed without the `ci-change` label | Ask for explicit maintainer review and approval, then apply under the [process](../PROCESS.en.md) |
 | `guard.g6` | A forbidden file was added | Delete it and add it to `.gitignore` |
 | `guard.g7` | The version changed outside a `release/` branch, or the CHANGELOG was not updated | Move the version change to a `release/<version>` branch |
-| `guard.g9` | The `human-approved` label is missing | Wait for a maintainer; a model must not add it |
+| `guard.g9` | The `human-approved` label is missing | Wait for maintainer approval; delegate only under the [process](../PROCESS.en.md) |
 
 ## When to stop and ask a human
 

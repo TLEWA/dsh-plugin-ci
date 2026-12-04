@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- Clarify one-time maintainer delegation for PR labels, merge, and release triggering. Authorization is bound to the action and commit; human review, existing CI, and release protections stay in place. Align the manuals and initializer template without workflow changes.
+
 - Document optional per-release tag delegation for all onboarded repositories. Maintainers remain the default; where effective policy allows it, a maintainer may explicitly authorize one proxy tag for an exact repository, version, and full main SHA after merge. Human approval, merge, CI, and npm publication controls are unchanged.
 
 - Added dsh-ps51-guard (a guard for Windows PowerShell 5.1 calls made through `ops_bash`, scaffolding stage) to the plugin index in both `docs/plugins.md` and `docs/plugins.en.md`.

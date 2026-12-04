@@ -16,7 +16,7 @@
 1. 从最新 main 开 `feat/` 或 `fix/` 分支。
 2. 改代码、测试、双语文档与 CHANGELOG（同一个 PR）。
 3. 本地跑 gate，全绿再 push；不要复制 gate 脚本，CI 会通过 `.ci` 运行中心仓的版本。
-4. 开 PR 并按模板勾选；`ci / ci-ok` 与 `pr-guard / guard` 通过后由维护者合并。
+4. 按模板开 PR；维护者批准且 `ci / ci-ok`、`pr-guard / guard` 通过后默认由维护者合并，或按当前生效中心流程明确委托。
 
 ```bash
 npx --yes --package=github:TLEWA/dsh-plugin-ci#v1 dsh-ci-gate
@@ -25,7 +25,7 @@ npm test
 
 ## 发布
 
-默认由维护者打 tag 触发 `release.yml`。只有本仓已采用的 [中心流程](https://github.com/TLEWA/dsh-plugin-ci/blob/v1/PROCESS.md) 和本仓规则均允许，且维护者在合并后单次明确批准精确仓库、版本和完整 main SHA 时，才可委托代理创建该 tag。不代加人工标签、不代合并、不绕过发布检查。模型不得执行 `npm publish`、不得改版本号（除非在 `release/` 分支上且被明确要求）。
+默认由维护者打 tag 触发 `release.yml`。只有本仓已采用的 [中心流程](https://github.com/TLEWA/dsh-plugin-ci/blob/v1/PROCESS.md) 和本仓规则均允许，且维护者在合并后单次明确批准精确仓库、版本和完整 main SHA 时，才可委托代理创建该 tag。代加审批标签、合并和打 tag 只能按当前生效中心流程分别取得维护者的明确授权，保留人工决定，不绕过检查。模型不得执行 `npm publish`、不得改版本号（除非在 `release/` 分支上且被明确要求）。
 
 <!-- dsh-review-policy:v1:start -->
 ## Code Review Rules

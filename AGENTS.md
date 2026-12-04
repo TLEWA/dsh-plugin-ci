@@ -20,7 +20,7 @@
 - 把 `ci-gate.mjs` 或 reusable workflow 复制到插件仓（中心仓通过 `@v1` 复用）。
 - 把调用方 pin 从 `@v1` 改成 `@main`，或删除 caller workflow。
 - 新增 `.only`、`.skip`、`@ts-ignore`、`eslint-disable` 等跳过或压制。
-- 自己给 PR 添加 `ci-change` 或 `human-approved` 标签。
+- 未按 [流程](./PROCESS.md) 核验真实维护者对同一 PR、head 和标签的单次批准时，不得添加 `ci-change` 或 `human-approved`。不得代替人作审阅和审批决定。
 - 在本机执行 `npm publish`，或对 main 强推。
 - 删除、改写 PR 模板里的必勾项。
 
